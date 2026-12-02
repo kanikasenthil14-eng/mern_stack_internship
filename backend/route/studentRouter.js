@@ -1,0 +1,39 @@
+// import express from "express"
+// import { 
+//     getStudents,
+//     addStudents,
+//     getStudentById,
+//     updateStudent,
+//     deleteStudent }
+//     from "../controller/StudentController.js"
+
+//     const router=express.Router();
+//     router.get("/",getStudents);
+//     router.post("/",addStudents);
+//     router.get("/id",getStudentById);
+//     router.put("/:id",updateStudent);
+//     router.delete("/:id",deleteStudent);
+
+//     export default router;
+
+//after creating validate schema in middleware
+
+import express from "express"
+import { 
+    getStudents,
+    addStudents,
+    getStudentById,
+    updateStudent,
+    deleteStudent }
+    from "../controller/StudentController.js"
+    import validateSchema from "../middleware/validateSchema.js"
+    const router=express.Router();
+    router.get("/",getStudents);
+    router.post("/",validateSchema,addStudents)
+   // router.post("/",addStudents);
+    router.get("/:id",getStudentById);
+    //router.put("/:id",updateStudent);
+    router.put("/:id",validateSchema,updateStudent);
+    router.delete("/:id",deleteStudent);
+
+    export default router;
