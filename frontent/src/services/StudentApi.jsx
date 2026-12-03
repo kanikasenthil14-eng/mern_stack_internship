@@ -25,3 +25,9 @@ export const deleteStudent=async(id)=>{
     const response=await axios.delete(`${API_URL}/${id}`);
     return response.data;
 };
+
+//register student
+export const registerStudent = async(student)=>{
+    const response= await axios.post(`${API_URL}/register`,student);
+    return response.data;
+};

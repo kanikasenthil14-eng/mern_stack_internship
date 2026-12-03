@@ -115,6 +115,7 @@ import Students from './components/Students'
 import Settings from './components/Settings'
 import Crash from './pages/Crash'
 import ErrorBoundary from './components/ErrorBoundary'
+import Register from './pages/Register'
 const App = () => {
   return (
     <>
@@ -124,6 +125,7 @@ const App = () => {
         <ErrorBoundary>
         <Routes>
           <Route path="/"element={<DashBoard/>}/>
+          <Route path="/register"element={<Register/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/students" element={<Students/>}/>
           <Route path="/settings" element={<Settings/>}/>

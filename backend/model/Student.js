@@ -20,8 +20,29 @@ const studentSchema=new mongoose.Schema({
     age:{
         type:Number,
         min:18,
-        maz:50,
+        max:50,
         required:true
+    },
+
+    //after creating register.jsx
+    password:{
+        type:String,
+        required: true
+    },
+    role:{
+        type:String,
+        enum:["admin","student"],
+        default:"student"
+    },
+
+    //after doing cloudinary
+    imagePublicId:{
+        type:String,
+        default:""
+    },
+    imageUrl:{
+        type:String,
+        default:""
     }
 })
 const Student=mongoose.model("Student",studentSchema);
