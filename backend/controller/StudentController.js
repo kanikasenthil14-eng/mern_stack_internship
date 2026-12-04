@@ -1,6 +1,7 @@
 import Student from "../model/Student.js ";
-import { uploadToCloudinary } from "../utils/uploadToCloudinary.js ";
+import { uploadToCloudinary } from "../utils/uploadToCloudinary.js";
 import bcrypt from "bcryptjs"
+import jwt from "jsonwebtoken";
 
 
 // GET all students
@@ -139,5 +140,92 @@ export const registerStudent=async(req,res)=>{
 
   }catch(error){
     res.status(500).json({ message: error.message});
+  }
+};
+
+//Student login
+export const loginStudent = async(req,res)=>{
+  try{
+    //find student by email
+    const student=await Student.findOne(
+      {email:req.body.email}).
+      select("+password");
+
+    if(!student){
+      return res.status(404).json({
+        message:"student not found"
+      });
+    }
+    //check password
+    const isMatch=await bcrypt.compare(
+      req.body.password,
+      student.password
+    );
+
+    if(!isMatch){
+      return res.status(401).json({
+        message:"Invalid password"
+      });
+    }
+
+
+    //create jwt token
+    // const token=jwt.sign(
+    //     { id:student._id, name:student.name},
+    //     process.env.JWT_SECRET,
+    //     {expiresIn:"1d"}
+    // );
+
+    const token=jwt.sign(
+        { id:student._id,
+          name:student.name,
+          role:student.role},
+        process.env.JWT_SECRET,
+        {expiresIn:"1d"}
+    );
+
+    //store token in HttpOnly cookie
+    res.cookie("token",token,{
+      httpOnly:true,
+      secure:process.env.NODE_ENV==="production",
+      sameSite:"lax",
+      maxAge:24*60*60*1000   //1 day  
+    });
+
+
+    res.json({
+      success:true,
+      message:"Login successful"
+    });
+    // }catch(error){
+  //   console.log("Login error:",error.response?.data);
+  //   alert(error.response?.data?.message||"Login failed");
+  // }
+    } catch (error) {
+    console.error("Login error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Login failed"
+    });
+  }
+};
+
+//get student profile
+export const getProfile=async(req,res)=>{
+  try{
+    const student=await Student.findById(
+      req.user.id
+    ).select("-password");
+
+    res.json({
+      success:true,
+      student
+    });
+
+  }catch(error){
+    res.status(500).json({
+      message:error.message
+    });
   }
 };

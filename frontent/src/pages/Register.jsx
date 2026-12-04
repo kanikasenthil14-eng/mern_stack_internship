@@ -27,6 +27,16 @@ function Register(){
         try{
             await registerStudent(form);
             alert("Registration successful!");
+
+            // Reset registration form
+            setForm({
+                name: "",
+                email: "",
+                department: "",
+                age: "",
+                password: ""
+            });
+
         }catch(error){
             alert(error.response?.data?.message||"Registration failed");
         }

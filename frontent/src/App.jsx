@@ -126,6 +126,8 @@ const App = () => {
         <Routes>
           <Route path="/"element={<DashBoard/>}/>
           <Route path="/register"element={<Register/>}/>
+          <Route path="/register"element={<Register/>}/>
+          <Route path="/login"element={<Login/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/students" element={<Students/>}/>
           <Route path="/settings" element={<Settings/>}/>
