@@ -42,6 +42,7 @@ export const addStudents = async (req, res) => {
       email: req.body.email,
       department: req.body.department,
       age: req.body.age,
+      password:await bcrypt.hash(req.body.password,10),
       imageUrl: imageUrl,
       imagePublicId: imagePublicId
     });
@@ -131,7 +132,8 @@ export const registerStudent=async(req,res)=>{
       department : req.body.department,
       age : req.body.age,
       password:hashedPassword,
-      role:"student"
+      //role:"student"
+      role:"admin"
     });
 
     res.status(201).json({

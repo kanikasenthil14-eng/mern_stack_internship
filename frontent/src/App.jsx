@@ -116,6 +116,8 @@ import Settings from './components/Settings'
 import Crash from './pages/Crash'
 import ErrorBoundary from './components/ErrorBoundary'
 import Register from './pages/Register'
+import Chatbot from "./components/Chatbot";
+
 const App = () => {
   return (
     <>
@@ -126,8 +128,8 @@ const App = () => {
         <Routes>
           <Route path="/"element={<DashBoard/>}/>
           <Route path="/register"element={<Register/>}/>
-          <Route path="/register"element={<Register/>}/>
           <Route path="/login"element={<Login/>}/>
+          <Route path="/chatbot" element={<Chatbot />} />
           <Route path="/about" element={<About/>}/>
           <Route path="/students" element={<Students/>}/>
           <Route path="/settings" element={<Settings/>}/>

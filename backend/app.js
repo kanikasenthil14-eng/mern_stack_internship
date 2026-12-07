@@ -23,6 +23,7 @@ import errorHandler from "./middleware/errorHandler.js";
 import studentRouter from "./route/studentRouter.js"
 import cors from "cors";
 import cookieParser from "cookie-parser"
+import aiRouter from "./route/aiRouter.js"
 
 const app=express();
 
@@ -31,8 +32,10 @@ app.use(cors({
     credentials: true
 }));
 
+
 //read json  data from request body
 app.use(express.json());//reseve and send data in json format
+
 
 //read cookies
 app.use(cookieParser());
@@ -40,6 +43,8 @@ app.use(cookieParser());
 //add security header
 app.use(helmet());
 app.use("/api/students",studentRouter)//end point        after creating router folder
+
+app.use("/api/ai",aiRouter)
 
 //simple api route
 app.get("/api/student",(req,res)=>{

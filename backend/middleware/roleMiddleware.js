@@ -6,5 +6,9 @@ const roleMiddleware=(...allowedRoles)=>{
                 message:"Access denied"
             });
         }
-    }
-}
+
+        next();
+    };
+};
+
+export default roleMiddleware
