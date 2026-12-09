@@ -1,125 +1,146 @@
 
-import React, { useState,useEffect } from 'react'
+
+
+
+import React, { useState, useEffect } from 'react'
 import { Button } from './ui/button'
 
-import{
+import {
   getStudents,
   addStudent,
   updateStudent,
   deleteStudent
 } from "../services/StudentApi";
 
-function Students(){
+function Students() {
 
-  const[students,setStudents]=useState([]);
+  const [students, setStudents] = useState([]);
 
-  const[formData,setFormData]=useState({
-    name:"",
-    email:"",
-    department:"",
-    age:""
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    department: "",
+    age: "",
+    password: ""
   });
 
-  const[editId,setEditId]=useState(null);
+  const [editId, setEditId] = useState(null);
 
-  //get - fetch students
-  const fetchStudents=async()=>{
-    try{
-      const data=await getStudents();
+  // Get - Fetch students
+  const fetchStudents = async () => {
+    try {
+      const data = await getStudents();
       setStudents(data);
-    }catch(error){
-      console.error("Error fetching students:",error);
+    } catch (error) {
+      console.error("Error fetching students:", error);
     }
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     fetchStudents();
-  },[]);
+  }, []);
 
-  //handle input changes
-  const handleChange=(e)=>{
+  // Handle input changes
+  const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]:e.target.value
+      [e.target.name]: e.target.value
     });
   };
 
-  //POST - Add student
-  //PUT - Update student
-  const handleSubmit=async(e)=>{
+  // POST - Add student
+  // PUT - Update student
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    try{
-      const studentData={
+    try {
+      const studentData = {
         ...formData,
-        age:Number(formData.age)
+        age: Number(formData.age)
       };
-        
-      if(editId){
-        await updateStudent(editId,studentData)
-      }
-      else{
+
+      if (editId) {
+        const updateData = {
+          name: studentData.name,
+          email: studentData.email,
+          department: studentData.department,
+          age: studentData.age
+        };
+
+        await updateStudent(editId, updateData);
+        alert("Student updated successfully");
+
+      } else {
         await addStudent(studentData);
         alert("Student added successfully");
       }
+
       setFormData({
-        name:"",
-        email:"",
-        department:"",
-        age:""
+        name: "",
+        email: "",
+        department: "",
+        age: "",
+        password: ""
       });
 
       setEditId(null);
-
       fetchStudents();
 
-    }catch(error){
+    } catch (error) {
       console.log(error);
       alert(error.response?.data?.message || "Something went wrong");
     }
-  }
+  };
 
-  //Edit student
-  const handleEdit=(student)=>{
+  // Edit student
+  const handleEdit = (student) => {
     setFormData({
-      name:student.name,
-      email:student.email,
-      department:student.department,
-      age:student.age
+      name: student.name,
+      email: student.email,
+      department: student.department,
+      age: student.age,
+      password: ""
     });
+
     setEditId(student._id);
   };
 
-  //Delete - Delete student
-  const handleDelete=async(id)=>{
-    try{
+  // Delete student
+  const handleDelete = async (id) => {
+    try {
       await deleteStudent(id);
       alert("Student deleted successfully");
       fetchStudents();
-    }catch(error){
-      console.log(error)
-      alert("Error deleting student")
+    } catch (error) {
+      console.log(error);
+      alert("Error deleting student");
     }
-  }
+  };
 
-  //Cancel update
-  const handleCancel=()=>{
+  // Cancel update
+  const handleCancel = () => {
     setEditId(null);
-    setFormData({
-      name:"",
-      email:"",
-      department:"",
-      age:""
-    });
-  }
 
-  return(
+    setFormData({
+      name: "",
+      email: "",
+      department: "",
+      age: "",
+      password: ""
+    });
+  };
+
+  return (
     <div style={{ padding: "30px" }}>
-      <h1 className="font-semibold text-xl	">Student management System</h1>
+
+      <h1 className="font-semibold text-xl">
+        Student management System
+      </h1>
 
       <h2 className="font-semibold">
         {editId ? "Update Student" : "Add Student"}
       </h2>
+
       <form onSubmit={handleSubmit}>
 
         <input
@@ -131,7 +152,7 @@ function Students(){
           required
         />
 
-        <br/><br/>
+        <br /><br />
 
         <input
           type="email"
@@ -142,7 +163,7 @@ function Students(){
           required
         />
 
-        <br/><br/>
+        <br /><br />
 
         <input
           type="text"
@@ -153,7 +174,7 @@ function Students(){
           required
         />
 
-        <br/><br/>
+        <br /><br />
 
         <input
           type="number"
@@ -166,64 +187,86 @@ function Students(){
           required
         />
 
-      <br/><br/>
+        <br /><br />
 
-      <Button type="submit">
-        {editId ? "Update Student" : "Add Student"}
-      </Button>
-      {/*this button shows only when ur editing a student8*/}
-      {editId && (
-        <Button 
-          type="button"  
-          onClick={handleCancel}>
-            Cancel
+        {!editId && (
+          <>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter Password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              minLength={6}
+            />
+
+            <br /><br />
+          </>
+        )}
+
+        <Button type="submit">
+          {editId ? "Update Student" : "Add Student"}
         </Button>
-      )}
 
-    </form>
-    
-    <hr/>
-    <h2 className="font-semibold">Student List</h2>
-    
-    <table border="1" cellPadding="10">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Department</th>
-          <th>Age</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
+        {editId && (
+          <Button
+            type="button"
+            onClick={handleCancel}
+          >
+            Cancel
+          </Button>
+        )}
 
-      <tbody>
-        {students.map((student)=>(
-          <tr key={student._id}>
-            <td>{student.name}</td>
-            <td>{student.email}</td>
-            <td>{student.department}</td>
-            <td>{student.age}</td>
+      </form>
 
-            <td>
-              <Button onClick={() => handleEdit(student)}>
-                Edit
-              </Button>
+      <hr />
 
-              <Button onClick={() => handleDelete(student._id)}>
-                Delete
-              </Button>
-            </td>
+      <h2 className="font-semibold">Student List</h2>
+
+      <table border="1" cellPadding="10">
+
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Age</th>
+            <th>Actions</th>
           </tr>
-        ))}
-      </tbody>
+        </thead>
 
-    </table>
+        <tbody>
+          {students.map((student) => (
+            <tr key={student._id}>
+              <td>{student.name}</td>
+              <td>{student.email}</td>
+              <td>{student.department}</td>
+              <td>{student.age}</td>
 
-  </div>
+              <td>
+                <Button onClick={() => handleEdit(student)}>
+                  Edit
+                </Button>
+
+                <Button onClick={() => handleDelete(student._id)}>
+                  Delete
+                </Button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+
+      </table>
+
+    </div>
   );
-};
+}
 
-export default Students
+export default Students;
+
+
+
 
 
 

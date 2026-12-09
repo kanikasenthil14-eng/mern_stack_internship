@@ -50,7 +50,7 @@ const Sidebar = () => {
         <Link to="/login" className="mt-3 hover:underline">Login</Link>
         <Link to="/"className="mt-3 hover:underline">DashBoard</Link>
         {/*<Link to="/about"className="mt-3 hover:underline">About</Link>*/}
-        <Link to="/students"className="mt-3 hover:underline">Students</Link>
+        <Link to="/students"className="mt-3 hover:underline">Furniture</Link>
         <Link to="/chatbot" className="mt-3 hover:underline">AI Chatbot</Link>
         {/*<Link to="/settings"className="mt-3 hover:underline">Settings</Link>*/}
         <Link to="/crash"className="mt-3 hover:underline">Crash test</Link>
