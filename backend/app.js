@@ -28,7 +28,7 @@ import aiRouter from "./route/aiRouter.js"
 const app=express();
 
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin:process.env.CLIENT_URL, //"http://localhost:5173",
     credentials: true
 }));
 
@@ -52,9 +52,12 @@ app.get("/api/student",(req,res)=>{
         "message":"student api"
     })
 })
-app.get("/api/test",(req,res,next)=>{
-    next(new Error("demo error"))
-})
+app.get("/health",(req,res)=>{
+    res.status(200).json({
+        success:true,
+        message:"backend is running"
+    });
+});
 app.use(errorHandler);
 
 

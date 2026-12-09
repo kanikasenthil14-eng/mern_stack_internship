@@ -555,11 +555,11 @@ export const loginStudent = async (req, res) => {
         expiresIn: "1d"
       }
     );
-
+//store token in httpOnly cookie
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      secure: true,//false,
+      sameSite: "none",//"lax",
       maxAge: 24 * 60 * 60 * 1000
     });
 

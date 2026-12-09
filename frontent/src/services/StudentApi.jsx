@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL="http://localhost:5000/api/students";
+const API_URL=`${import.meta.env.VITE_API_URL}/api/students`;//"http://localhost:5000/api/students";
 
 //GET - Get all students
 export const getStudents=async()=>{
@@ -22,13 +22,13 @@ export const updateStudent=async(id,student)=>{
 
 //delete - Delete Student
 export const deleteStudent=async(id)=>{
-    const response=await axios.delete(`${API_URL}/${id}`,{withCredentials:true});
+    const response=await axios.delete(`${API_URL}/${id}`);//,{withCredentials:true});
     return response.data;
 };
 
 //register student
 export const registerStudent = async(student)=>{
-    const response= await axios.post(`${API_URL}/register`,student);
+    const response= await axios.post(`${API_URL}/register`,student,{withCredentials:true});
     return response.data;
 };
 

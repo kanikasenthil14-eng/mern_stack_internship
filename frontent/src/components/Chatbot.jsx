@@ -21,7 +21,8 @@ function Chatbot(){
                 "http://localhost:5000/api/ai/ask",
                 {
                     question: question
-                }
+                },
+                {withCredentials:true}//for deployment
             );
             setAnswer(response.data.answer);
             setQuestion("");

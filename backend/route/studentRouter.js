@@ -148,68 +148,68 @@ const router = express.Router();
 router.post("/register", registerStudent);
 router.post("/login", loginStudent);
 
-// // Protected profile
-// router.get("/profile", authMiddleware, getProfile);
+// Protected profile
+router.get("/profile", authMiddleware, getProfile);
 
-// // Display all students
-// router.get(
-//     "/",
-//     authMiddleware,
-//     roleMiddleware("admin", "student"),
-//     getStudents
-// );
+// Display all students
+router.get(
+    "/",
+    authMiddleware,
+    roleMiddleware("admin", "student"),
+    getStudents
+);
 
-// // Add student (Admin only)
-// router.post(
-//     "/",
-//     authMiddleware,
-//     roleMiddleware("admin"),
-//     addStudents
-// );
+// Add student (Admin only)
+router.post(
+    "/",
+    authMiddleware,
+    roleMiddleware("admin"),
+    addStudents
+);
 
-// // Get student by ID
-// router.get("/:id", authMiddleware, getStudentById);
+// Get student by ID
+router.get("/:id", authMiddleware, getStudentById);
 
-// // Update student (Admin only)
-// router.put(
-//     "/:id",
-//     authMiddleware,
-//     roleMiddleware("admin"),
-//     updateStudent
-// );
+// Update student (Admin only)
+router.put(
+    "/:id",
+    authMiddleware,
+    roleMiddleware("admin"),
+    updateStudent
+);
 
-// // Delete student (Admin only)
-// router.delete(
-//     "/:id",
-//     authMiddleware,
-//     roleMiddleware("admin"),
-//     deleteStudent
-// );
-
-
-//for mongodb compus
-router.post("/",addStudents);
-router.get("/", getStudents);
-router.get("/:id", getStudentById);
-router.put("/:id", updateStudent);
-router.delete("/:id", deleteStudent);
-//upto this
+// Delete student (Admin only)
+router.delete(
+    "/:id",
+    authMiddleware,
+    roleMiddleware("admin"),
+    deleteStudent
+);
 
 
+// //for mongodb compus
+// router.post("/",addStudents);
+// router.get("/", getStudents);
+// router.get("/:id", getStudentById);
+// router.put("/:id", updateStudent);
+// router.delete("/:id", deleteStudent);
+// //upto this
 
 
-// // Upload image
-// router.post("/upload", upload.single("image"), (req, res) => {
-//     if (!req.file) {
-//         return res.status(400).json({
-//             message: "No file uploaded"
-//         });
-//     }
 
-//     return res.status(200).json({
-//         message: "File uploaded successfully"
-//     });
-// });
+
+// Upload image
+router.post("/upload", upload.single("image"), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({
+            message: "No file uploaded"
+        });
+    }
+
+    return res.status(200).json({
+        message: "File uploaded successfully"
+    });
+});
 
 export default router;
 
