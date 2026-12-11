@@ -35,5 +35,5 @@ jobs:
       - name: Build frontend
         run: npm run build
         env:
-          VITE_API=https://mernstack-backend-xggf.onrender.com
-          VITE_SOCKET_URL=https://mernstack-backend-xggf.onrender.com
+          VITE_API_URL: https://mernstack-backend-xggf.onrender.com
+          VITE_SOCKET_URL: https://mernstack-backend-xggf.onrender.com
