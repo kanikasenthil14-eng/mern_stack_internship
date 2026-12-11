@@ -375,3 +375,132 @@
 //   })
 
 // });
+
+
+
+
+import request from "supertest";
+import app from "../app.js";
+
+import {
+    connectTestDB,
+    clearTestDB,
+    closeTestDB
+} from "./setup.js";
+
+// Agent maintains login cookies
+const agent = request.agent(app);
+
+let studentId;
+
+// Unique student data for testing
+const testStudent = {
+    name: "Kanika S",
+    email: `kanika${Date.now()}@gmail.com`,
+    department: "cse",
+    age: 22,
+    password: "kanika123",
+    imageUrl: "http://example.com/image.jpg",
+    imagePublicId: "image123"
+};
+
+// Connect and authenticate before tests
+beforeAll(async () => {
+
+    await connectTestDB();
+
+    // Clear old test data once, before tests
+    await clearTestDB();
+
+    // Login using an existing test account
+    const login = await agent
+        .post("/api/students/login")
+        .send({
+            email: process.env.TEST_EMAIL,
+            password: process.env.TEST_PASSWORD
+        });
+
+    console.log("Login status:", login.status);
+    console.log("Login response:", login.body);
+
+    expect(login.status).toBe(200);
+
+}, 30000);
+
+// Close database after tests
+afterAll(async () => {
+
+    await closeTestDB();
+
+}, 30000);
+
+
+describe("Student API Testing", () => {
+
+    // TEST 1: GET students
+    test("GET students", async () => {
+
+        const response = await agent
+            .get("/api/students");
+
+        expect(response.statusCode).toBe(200);
+
+    });
+
+
+    // TEST 2: POST student
+    test("POST student", async () => {
+
+        const response = await agent
+            .post("/api/students")
+            .send(testStudent);
+
+        expect(response.statusCode).toBe(201);
+
+        expect(response.body.message)
+            .toBe("Student created successfully");
+
+        expect(response.body.student).toBeDefined();
+
+        studentId = response.body.student._id;
+
+    });
+
+
+    // TEST 3: PUT student
+    test("PUT student", async () => {
+
+        // Create student first
+        const newStudent = {
+            ...testStudent,
+            email: `update${Date.now()}@gmail.com`
+        };
+
+        const createResponse = await agent
+            .post("/api/students")
+            .send(newStudent);
+
+        expect(createResponse.statusCode).toBe(201);
+
+        studentId = createResponse.body.student._id;
+
+        // Update student
+        const updatedStudent = {
+            name: "Kani",
+            email: `kani${Date.now()}@gmail.com`,
+            department: "csbs",
+            age: 22,
+            password: "kanika123",
+            imageUrl: "http://example.com/image.jpg",
+            imagePublicId: "image123"
+        };
+
+        const updateResponse = await agent
+            .put(`/api/students/${studentId}`)
+            .send(updatedStudent);
+
+        expect(updateResponse.statusCode).toBe(200);
+
+    });
+
+});
