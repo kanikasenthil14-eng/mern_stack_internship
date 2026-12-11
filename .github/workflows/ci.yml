@@ -1,4 +1,4 @@
-name: PulseWorks AI CI
+name: mern_stack_internship CI
 
 on:
   push:
