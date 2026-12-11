@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: client/package-lock.json
+          cache-dependency-path: frontent/package-lock.json
 
       - name: Install frontend packages
         run: npm ci
@@ -35,5 +35,5 @@ jobs:
       - name: Build frontend
         run: npm run build
         env:
-          VITE_API_URL: https://pulseworks-ai.onrender.com
-          VITE_SOCKET_URL: https://pulseworks-ai.onrender.com
+          VITE_API_URL=https://mernstack-backend-xggf.onrender.com
+          VITE_SOCKET_URL=https://mernstack-backend-xggf.onrender.com
