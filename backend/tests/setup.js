@@ -4,7 +4,7 @@ import mongoose from "mongoose";
 //connect to test database
 export const connectTestDB=async()=>{
     //Connect to MongoDB test database
-    const mongoURI=process.env.MONGO_URL;
+    const mongoURI=process.env.MONGO_URI;
 
     if(!mongoURI){
         throw new Error("MONGO_URI is missing");
