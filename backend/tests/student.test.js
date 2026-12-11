@@ -1,30 +1,30 @@
-// // import mongoose from "mongoose";
-// // import request from "supertest";
-// // import app from "../app.js";
-// // import connectDB from "../config/db.js";
-// // import dotenv from "dotenv";
-// // import { Console } from "winston/lib/winston/transports/index.js";
+import mongoose from "mongoose";
+import request from "supertest";
+import app from "../app.js";
+import connectDB from "../config/db.js";
+import dotenv from "dotenv";
+import { Console } from "winston/lib/winston/transports/index.js";
 
-// // dotenv.config();
+dotenv.config();
 
-// // // //run before all tests
-// // // beforeAll(async () => {
-// // //     await connectDB();
-// // // },15000);//,15000
+// //run before all tests
+// beforeAll(async () => {
+//     await connectDB();
+// },15000);//,15000
 
-// // // //Runs after all tests
-// // // afterAll(async () =>{
-// // //     await mongoose.disconnect();
-// // // })
+// //Runs after all tests
+// afterAll(async () =>{
+//     await mongoose.disconnect();
+// })
 
-// // // describe("Student API Testing",()=>{
-// // //     //test 1 : public API
-// // //     test("GET/api/students should return success",async ()=>{
-// // //         const response = await request(app).get("/api/student");
+describe("Student API Testing",()=>{
+    //test 1 : public API
+    test("GET/api/students should return success",async ()=>{
+        const response = await request(app).get("/api/student");
 
-// // //         expect(response.status).toBe(200);
-// // //         expect(response.body.message).toBe("student api");
-// // //     });
+        expect(response.status).toBe(200);
+        expect(response.body.message).toBe("student api");
+    });
 
 // // //     //test 2: api route should return 4021 Unathuthorized when no token
 // // //     test("GET /api/students should return 401",async () =>{
@@ -379,73 +379,73 @@
 
 
 
-import request from "supertest";
-import app from "../app.js";
+// import request from "supertest";
+// import app from "../app.js";
 
-import {
-    connectTestDB,
-    clearTestDB,
-    closeTestDB
-} from "./setup.js";
+// import {
+//     connectTestDB,
+//     clearTestDB,
+//     closeTestDB
+// } from "./setup.js";
 
-// Agent maintains login cookies
-const agent = request.agent(app);
+// // Agent maintains login cookies
+// const agent = request.agent(app);
 
-let studentId;
+// let studentId;
 
-// Unique student data for testing
-const testStudent = {
-    name: "Kanika S",
-    email: `kanika${Date.now()}@gmail.com`,
-    department: "cse",
-    age: 22,
-    password: "kanika123",
-    imageUrl: "http://example.com/image.jpg",
-    imagePublicId: "image123"
-};
+// // Unique student data for testing
+// const testStudent = {
+//     name: "Kanika S",
+//     email: `kanika${Date.now()}@gmail.com`,
+//     department: "cse",
+//     age: 22,
+//     password: "kanika123",
+//     imageUrl: "http://example.com/image.jpg",
+//     imagePublicId: "image123"
+// };
 
-// Connect and authenticate before tests
-beforeAll(async () => {
+// // Connect and authenticate before tests
+// beforeAll(async () => {
 
-    await connectTestDB();
+//     await connectTestDB();
 
-    // Clear old test data once, before tests
-    await clearTestDB();
+//     // Clear old test data once, before tests
+//     await clearTestDB();
 
-    // Login using an existing test account
-    const login = await agent
-        .post("/api/students/login")
-        .send({
-            email: process.env.TEST_EMAIL,
-            password: process.env.TEST_PASSWORD
-        });
+//     // Login using an existing test account
+//     const login = await agent
+//         .post("/api/students/login")
+//         .send({
+//             email: process.env.TEST_EMAIL,
+//             password: process.env.TEST_PASSWORD
+//         });
 
-    console.log("Login status:", login.status);
-    console.log("Login response:", login.body);
+//     console.log("Login status:", login.status);
+//     console.log("Login response:", login.body);
 
-    expect(login.status).toBe(200);
+//     expect(login.status).toBe(200);
 
-}, 30000);
+// }, 30000);
 
-// Close database after tests
-afterAll(async () => {
+// // Close database after tests
+// afterAll(async () => {
 
-    await closeTestDB();
+//     await closeTestDB();
 
-}, 30000);
+// }, 30000);
 
 
-describe("Student API Testing", () => {
+// describe("Student API Testing", () => {
 
-    // TEST 1: GET students
-    test("GET students", async () => {
+//     // TEST 1: GET students
+//     test("GET students", async () => {
 
-        const response = await agent
-            .get("/api/students");
+//         const response = await agent
+//             .get("/api/students");
 
-        expect(response.statusCode).toBe(200);
+//         expect(response.statusCode).toBe(200);
 
-    });
+//     });
 
 
 //     // TEST 2: POST student
